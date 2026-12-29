@@ -1,0 +1,1212 @@
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e10">
+<title>For Angel — Happy Birthday</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100e10;
+  --surface: #191518;
+  --white: #f5f0ed;
+  --muted: #aaa0a2;
+  --red: #a44b5a;
+  --red-light: #c27a83;
+  --border: rgba(255,255,255,.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(100% - 38px, 520px);
+  margin: auto;
+}
+
+section { padding: 85px 0; }
+
+.eyebrow {
+  color: var(--red-light);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--red-light);
+  outline-offset: 4px;
+}
+
+/* ENVELOPE */
+
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #25151b 0%, #100e10 68%);
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.envelope-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-content {
+  width: 100%;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.envelope-label {
+  margin-bottom: 62px;
+  color: #a77b86;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* FOTO DI KIRI DAN KANAN */
+
+.envelope-photo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 36px);
+  width: 100%;
+  margin: 12px auto 18px;
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.envelope-photo-row.disappear {
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+.envelope-photo-stack {
+  display: flex;
+  flex: 0 0 76px;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.envelope-side-photo {
+  width: 76px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #211b1e;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 25px rgba(0,0,0,.22);
+}
+
+.envelope-side-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* AMPLOP */
+
+.envelope {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(290px, 48vw);
+  height: 185px;
+  cursor: pointer;
+  perspective: 800px;
+  transition: transform .3s ease;
+}
+
+.envelope:not(.open):hover {
+  transform: translateY(-5px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: #682638;
+}
+
+.envelope-paper {
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  left: 6%;
+  display: flex;
+  width: 88%;
+  height: 85%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #eee7e3;
+  color: #332329;
+  transition: transform .9s ease;
+}
+
+.envelope-paper span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.envelope-paper strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.envelope-front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #792d41;
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #87364b;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform .7s ease;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  top: 52%;
+  left: 50%;
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid #c27b8c;
+  border-radius: 50%;
+  background: #a64b60;
+  color: #f3dfe4;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  transform: translate(-50%, -50%);
+  transition: opacity .3s ease;
+}
+
+.envelope-to {
+  margin-top: 42px;
+  color: #e7dce0;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.envelope-hint {
+  margin-top: 35px;
+  color: #a77b86;
+  font-size: 9px;
+  letter-spacing: 3px;
+  animation: envelopeHint 2s infinite;
+}
+
+@keyframes envelopeHint {
+  50% { opacity: .45; }
+}
+
+.envelope.open .envelope-flap {
+  z-index: 0;
+  transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+}
+
+.envelope.open .envelope-paper {
+  transform: translateY(-105px);
+  transition-delay: .4s;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 65px 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(130,45,62,.17), transparent 65%),
+    var(--bg);
+}
+
+.hero-content { width: 100%; }
+
+.hero .eyebrow { margin-bottom: 28px; }
+
+.hero h1 {
+  font-size: clamp(43px, 12vw, 62px);
+  letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+  color: var(--red-light);
+  font-style: italic;
+}
+
+.hero-subtitle {
+  margin: 20px auto 34px;
+  max-width: 290px;
+}
+
+.date {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #d0c4c5;
+  margin-bottom: 35px;
+}
+
+.scroll-note {
+  margin-top: 45px;
+  color: #a28e93;
+  font-size: 9px;
+  letter-spacing: 2px;
+  line-height: 2.5;
+}
+
+/* MEMORY */
+
+.memory-section {
+  padding: 85px 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: #151215;
+}
+
+.memory-row {
+  display: grid;
+  grid-template-columns: 1fr 35px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.memory-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #211b1e;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 4px;
+}
+
+.memory-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.memory-caption {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+
+.memory-arrow {
+  color: var(--red-light);
+  font-size: 24px;
+  font-family: 'Playfair Display', serif;
+}
+
+.memory-description {
+  max-width: 340px;
+  margin: 30px auto 0;
+  color: #e7dadd;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+/* GENERAL SECTIONS */
+
+.section-title {
+  font-size: 34px;
+  margin: 13px 0 20px;
+}
+
+/* INTRO */
+
+.intro {
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.intro-text {
+  max-width: 410px;
+  margin: auto;
+}
+
+.quote {
+  margin: 35px auto 0;
+  padding: 23px 18px;
+  border-left: 2px solid var(--red);
+  background: linear-gradient(100deg, rgba(164,75,90,.11), transparent);
+  text-align: left;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #e7dadd;
+}
+
+/* LETTER */
+
+.letter-section {
+  background: linear-gradient(180deg, #100e10, #171216, #100e10);
+}
+
+.letter-card {
+  padding: 26px 22px;
+  border: 1px solid rgba(255,255,255,.035);
+  border-radius: 8px;
+  background: #191518;
+}
+
+.letter-card h3 {
+  font-size: 25px;
+  margin: 12px 0 22px;
+}
+
+.letter-card p { margin-bottom: 15px; }
+
+.letter-card .sign {
+  margin-top: 28px;
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+.zaidan { color: var(--red-light); }
+
+/* WISDOM */
+
+.words { text-align: center; }
+
+.word-card {
+  padding: 23px 18px;
+  margin-top: 14px;
+  border: 1px solid rgba(255,255,255,.035);
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.word-card p {
+  color: #ded4d5;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.word-card small {
+  display: block;
+  color: var(--red-light);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 13px;
+  text-transform: uppercase;
+}
+
+/* PRAYERS */
+
+.prayers { background: #171316; }
+
+.prayer-intro { margin: 12px 0 28px; }
+
+.prayer-box {
+  padding: 23px 20px;
+  background: #1c171a;
+  border: 1px solid rgba(255,255,255,.035);
+  border-radius: 7px;
+}
+
+.prayer-line {
+  display: flex;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.045);
+}
+
+.prayer-line:last-child { border-bottom: none; }
+
+.prayer-number {
+  color: var(--red-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  min-width: 23px;
+}
+
+.prayer-line p {
+  color: #d3c9cb;
+  font-size: 12px;
+  padding-top: 1px;
+}
+
+/* SECRET */
+
+.secret { text-align: center; }
+
+.secret-box {
+  margin-top: 25px;
+  padding: 28px 20px;
+  border: 1px solid rgba(255,255,255,.035);
+  border-radius: 7px;
+  background: #191518;
+}
+
+.secret-box h3 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.primary-btn {
+  border: 1px solid rgba(194,122,131,.35);
+  background: linear-gradient(120deg, #71313e, #48232d);
+  color: white;
+  border-radius: 5px;
+  padding: 13px 27px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: .25s;
+  margin-top: 20px;
+}
+
+.primary-btn:hover { background: #85404d; }
+
+.secret-message {
+  display: none;
+  text-align: left;
+  margin-top: 22px;
+  animation: appear .6s ease;
+}
+
+.secret-message p {
+  color: #e0d5d7;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.secret-message.show { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ENDING */
+
+.ending {
+  min-height: 85svh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(130,45,62,.16), transparent 70%);
+}
+
+.ending h2 {
+  font-size: 39px;
+  margin: 17px 0;
+}
+
+.ending-text {
+  max-width: 370px;
+  margin: auto;
+}
+
+.final-line {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #e5d6d9;
+  margin: 30px 0;
+  line-height: 1.8;
+}
+
+.signature {
+  margin-top: 40px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #d9ced0;
+}
+
+.signature strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+
+/* FINAL QUESTION */
+
+.answer-section {
+  padding: 100px 0 120px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(130,45,62,.18), transparent 70%);
+  border-top: 1px solid var(--border);
+}
+
+.answer-section h2 {
+  font-size: clamp(32px, 8vw, 43px);
+  margin: 18px 0;
+}
+
+.answer-section p {
+  max-width: 350px;
+  margin: auto;
+}
+
+.answer-question {
+  margin-top: 38px;
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 6vw, 30px);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.answer-date {
+  margin-top: 35px;
+  color: var(--red-light);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 22px 15px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: #72696c;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .envelope-label {
+    margin-bottom: 52px;
+  }
+
+  .envelope {
+    width: min(210px, 55vw);
+    height: 150px;
+  }
+
+  .envelope-photo-stack {
+    flex-basis: 18vw;
+    gap: 11px;
+  }
+
+  .envelope-side-photo {
+    width: 18vw;
+    max-width: 68px;
+  }
+
+  .envelope-photo-row {
+    gap: 11px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+  }
+
+  .envelope-to {
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 350px) {
+  .envelope-content {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .envelope {
+    width: 48vw;
+    height: 135px;
+  }
+
+  .envelope-side-photo {
+    width: 21vw;
+  }
+
+  .memory-row {
+    gap: 6px;
+    grid-template-columns: 1fr 25px 1fr;
+  }
+
+  .memory-description { font-size: 18px; }
+}
+
+@media (min-width: 700px) {
+  .container { width: min(100% - 60px, 650px); }
+  section { padding: 110px 0; }
+  .hero h1 { font-size: 72px; }
+
+  .envelope-photo-stack {
+    flex-basis: 76px;
+  }
+
+  .envelope-side-photo {
+    max-width: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE -->
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-content">
+
+    <p class="envelope-label">A LITTLE SURPRISE FOR YOU</p>
+
+    <div class="envelope-photo-row" id="envelopePhotos">
+
+      <div class="envelope-photo-stack">
+        <div class="envelope-side-photo">
+          <img src="image/foto1.jpg" alt="Foto Angel">
+        </div>
+        <div class="envelope-side-photo">
+          <img src="image/foto6.jpg" alt="Foto Angel">
+        </div>
+      </div>
+
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-back"></div>
+
+        <div class="envelope-paper">
+          <span>Happy Birthday</span>
+          <strong>Angelia.</strong>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">A</div>
+      </div>
+
+      <div class="envelope-photo-stack">
+        <div class="envelope-side-photo">
+          <img src="image/foto5.jpg" alt="Foto Angel">
+        </div>
+        <div class="envelope-side-photo">
+          <img src="image/foto4.jpg" alt="Foto Angel">
+        </div>
+      </div>
+
+    </div>
+
+    <p class="envelope-to">To: My Girlfriend</p>
+    <p class="envelope-hint" id="envelopeHint">TAP TO OPEN</p>
+
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">A little gift for someone special</div>
+
+    <h1>Happy Birthday,<br><span>Angelia.</span></h1>
+
+    <p class="hero-subtitle">
+      For someone who makes a normal days feel a more colorful.
+    </p>
+
+    <div class="date">30 · 12 · 2026</div>
+
+    <div class="scroll-note">
+      A DAY MADE SPECIAL FOR YOU
+      <br>↓
+    </div>
+  </div>
+</header>
+
+<!-- MEMORY -->
+<section class="memory-section">
+  <div class="container reveal">
+    <div class="eyebrow">A Little Memory</div>
+    <h2 class="section-title">Look how time flies.</h2>
+
+    <div class="memory-row">
+      <div>
+        <div class="memory-photo">
+          <img src="image/sekarang.jpg" alt="Angel sekarang">
+        </div>
+        <div class="memory-caption">Sekarang</div>
+      </div>
+
+      <div class="memory-arrow">←</div>
+
+      <div>
+        <div class="memory-photo">
+          <img src="image/dulu.jpg" alt="Angel waktu kecil">
+        </div>
+        <div class="memory-caption">Dulu</div>
+      </div>
+    </div>
+
+    <p class="memory-description">
+      liat, dulu kamu masih sekecil ini.
+      Sekarang udah tumbuh sebesar ini.
+    </p>
+  </div>
+</section>
+
+<main>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <div class="container reveal">
+    <div class="eyebrow">Chapter 01 — About you</div>
+    <h2 class="section-title">More than<br>just someone.</h2>
+
+    <p class="intro-text">
+      Banyak Banget sebutan untuk kamu. Cantik, Keren, Hebat, baddaasssss, baik,
+      pengertian, manis, cute, imut(sama aja sih :v), Indah, bijaksana, Dermawan, 
+      Gorgeous, Hangat, Lembut, Kind, Humble, kreatif, inovatif, independent, Berkelas,
+      Berkarisma, Sweet, Cheerful, menggemaskan, berprestasi, dannnn masih banyak lagiii
+    </p>
+
+    <div class="quote">
+      "Some people don't just come into your life.
+      They bring a whole new color to it."
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section" id="letter">
+  <div class="container reveal">
+    <div class="eyebrow">Chapter 02 — A little letter</div>
+    <h2 class="section-title">Dear, Angel.</h2>
+
+    <div class="letter-card">
+      <div class="eyebrow">30 December 2026</div>
+      <h3>Happy 15th Birthday!!!</h3>
+
+      <p>
+        Hii Angell!! Congratulations!! For turning 15th !!.
+        semogaa harii ini menjadi hari yang penuh dengan kebahagiaan yaaa
+        jangan ada kesedihan pokonya hari ini >:-
+      </p>
+
+      <p>
+        jujurr, Aku masih ngga nyangka sampe sekarang klo kita bisa sampe
+        Di titik ini Huhuu. udah banyak hal yg kita lewatin (walau cuma 10 hari sih.)
+        tapi 10 hari itu ternyata cukup yaa buat kitaa untuk saling melengkapii dan 
+        saling memercayai dan saling menghormatiii
+      </p>
+
+      <p>
+        Akuu mauu minta maaff yang sebesar besar nya untuk kamuu karna blom bisa hadir 
+        di acara ulang tahun kamuuu. maaff bangett,, karna jarak juga ya kan apalagi hari 
+        ini juga kan aku balik ke jakartaa jadinya yaa aku juga ada kegiatan sendiri ternyata.
+        Maaffin yaaa sayangkuuu <3
+      </p>
+
+      <p>
+        next time bakal akuu usahain deh hadir di acara ulang tahun kamuu.. untung kamu ultahnya
+        di akhir taun jadi nya pas buat libur sama taun baruu yeyyy... oiyaa btw cuma ini yang aku 
+        bisa kasih ke kamu untuk sekarang, maaff yaaa blom bisa ngasih yang lebih dari ini D: semoga 
+        kamuu sukaaa yaaa sayang sama tulisan2 disini (banyak bangett huhuhuu maaf D:), btw ini harusnya
+        di awal ya kenapa malah di pertengahan wok :v🗿
+      </p>
+
+      <p>
+        btw, kamu inget ga sama kejadian tanggal 26 kemaren? yangg awalnya kita cuma bercanda bercandaan doang
+        TAU TAU JADI SERIUS GINI WOKK AHHAHAHA. Padahal ga direncanain sama skali loh itu, cuma asbun aja :v hehehe.
+        tapi aku mau loh yaa hubungan kyk gini. Bukan brrti gamau yaa. btw. brrti ini udah hari ke 4 yaa. 
+        tapi belum pasti niihhhh aduh gimana yaaa ;I. baca dulu aja deh intinya sampeee akhir.
+         jangan ada yg kelewat loh yaa >:L
+      </p>
+      <p>
+        Lucu juga sih kalo di pikir terus kayak what gitu loh hah? hanyuutt. canda :v. pokonya kyk ahahhaa bisa ya bercandaan
+        doang, gtau deh respon temen baik aku giman kalo aku ceritain ini ke dia. moga aja ga kaget hahahaha. soalnya aku
+        juga ga nyangka loh :v
+      </p>
+
+      <p>
+        Semoga hubungan kita ini bertahan lamaa yaaaaaaa, ga ada salah paham antara hubungan kita, gaada perselisihan, smoga kita
+        menjadi semakin cantik dan semakin ganteng agar menjadi pasangan yang pas ANJAYYYYYYYY. hahahaha... ketawa sendiri lagi.
+        padahal tulisan tangan aku sendiri, tapi malah ketawa gara2 ngeliat hasil tulisan sendiri :v
+      </p>
+
+      <p>
+        Sekali lagi, happy birthday yaa, Ange Saya!
+        Enjoy Your special day, Smile a lot, and keep 
+        being yourself!!!     (maaf panjang bangett D:)
+      </p>
+
+      <p class="sign">
+        With sincere wishes,<br>
+        Raffasya <span class="zaidan">Zaidan</span> Al-Farizqi.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- WISDOM -->
+<section class="words">
+  <div class="container reveal">
+    <div class="eyebrow">Chapter 03 — A few reminders</div>
+    <h2 class="section-title">Something to<br>remember.</h2>
+
+    <div class="word-card">
+      <p>
+        "Kamu gak harus jadi sempurna buat bisa
+        dihargai. Jadi diri sendiri aja, karna kamu
+        tetap punya banyak hal baik yang bikin kamu
+        berharga."
+      </p>
+      <small>01 — A reminder</small>
+    </div>
+
+    <div class="word-card">
+      <p>
+        "Tetap jadi diri kamu sendiri. Gak perlu
+        capek-capek jadi orang lain cuma buat
+        terlihat istimewa."
+      </p>
+      <small>02 — Be yourself</small>
+    </div>
+
+    <div class="word-card">
+      <p>
+        "Semoga kamu gak pernah kehilangan
+        warna dalam diri kamu, bahkan di hari hari
+        ketika semuanya lagi gak berjalan sesuai mau kamu."
+      </p>
+      <small>03 — Keep your colors</small>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYERS -->
+<section class="prayers" id="prayers">
+  <div class="container reveal">
+    <div class="eyebrow">Chapter 04 — My prayers for you</div>
+    <h2 class="section-title">15 wishes<br>for your 15th.</h2>
+
+    <p class="prayer-intro">
+      Ada 15 doa yang pengen aku titipin buat kamu.
+      Semoga hal-hal baik selalu dateng ke hidup kamu,
+      satu per satu.
+    </p>
+
+    <div class="prayer-box">
+
+      <div class="prayer-line">
+        <span class="prayer-number">01.</span>
+        <p>Semoga Allah selalu jaga kesehatan kamu, panjangkan umur kamu, dan berkahi setiap harinya.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">02.</span>
+        <p>Semoga setiap langkah kamu selalu ada dalam lindungan dan petunjuk Allah.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">03.</span>
+        <p>Semoga urusan sekolah kamu selalu dimudahkan dan ilmu yang kamu dapet bisa bermanfaat.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">04.</span>
+        <p>Semoga semua cita-cita dan impian yang lagi kamu usahain bisa tercapai di waktu yang paling tepat.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">05.</span>
+        <p>Semoga Allah selalu melapangkan rezeki kamu dari arah yang gak pernah kamu sangka.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">06.</span>
+        <p>Semoga hati kamu selalu tenang, bahkan pas keadaan lagi gak sesuai harapan.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">07.</span>
+        <p>Semoga kamu selalu dikelilingi orang-orang yang tulus, baik, dan bisa menghargai kamu.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">08.</span>
+        <p>Semoga setiap kesulitan yang kamu hadapi selalu punya jalan keluar yang baik.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">09.</span>
+        <p>Semoga Allah jauhkan kamu dari hal-hal buruk dan selalu jaga kamu di mana pun kamu berada.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">10.</span>
+        <p>Semoga kamu selalu punya hati yang baik, dan gak pernah kehilangan rasa peduli sama orang lain.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">11.</span>
+        <p>Semoga Allah selalu kasih kamu kekuatan buat ngelewatin hari-hari yang berat.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">12.</span>
+        <p>Semoga selalu ada alasan buat kamu tersenyum dan ngerasa bahagia.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">13.</span>
+        <p>Semoga semua usaha baik yang kamu lakuin membuahkan hasil yang bikin kamu bangga.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">14.</span>
+        <p>Semoga kamu terus tumbuh jadi pribadi yang lebih dewasa, bijak, dan makin dekat sama Allah.</p>
+      </div>
+
+      <div class="prayer-line">
+        <span class="prayer-number">15.</span>
+        <p>Semoga Allah kasih kamu kebaikan di dunia dan akhirat, juga hidup yang penuh manfaat dan berkah.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECRET -->
+<section class="secret" id="secret">
+  <div class="container reveal">
+    <div class="eyebrow">Chapter 05 — One last thing</div>
+    <h2 class="section-title">A little secret.</h2>
+
+    <div class="secret-box">
+      <h3>Something I want you to know.</h3>
+
+      <p>
+        Ada satu hal yang pengen aku sampein.
+        Tolong Dibuka :D
+      </p>
+
+      <button class="primary-btn" id="secretButton" onclick="revealSecret()">
+        OPEN THE MESSAGE
+      </button>
+
+      <div class="secret-message" id="secretMessage">
+
+        <p>
+          Angel, mungkin kita emang belum lama saling kenal.
+          Tapi aku mau kamu tau kalo aku sangatt menghargai kehadiran
+          kamu dan semua hal baik yang kamu bawa.
+        </p>
+
+        <p>
+          Aku tau, gak setiap hari bakalan berjalan menyenangkan.
+          Ada waktunya seseorang merasa lelah, gak dimengerti,
+          atau seolah gak punya tempat untuk menjadi dirinya sendiri.
+        </p>
+
+        <p>
+          Dan satu hal yang mau aku omongin, jangan pernah
+          merasa bahwa kamu harus selalu menjadi sempurna agar
+          bisa diterima. Jika suatu hari dunia terasa gak
+          memberimu ruang, semoga kamu tau bahwa masih ada
+          seseorang yang akan menerima dirimu apa adanya.
+        </p>
+
+        <p>
+          Aku akan selalu nerima kamu, bahkan di saat dunia
+          seolah gak menerimamu.(anjay)
+        </p>
+
+        <p>
+          Terima kasih udah hadir dan membawa warna baik
+          dalam hari hariku. Semoga kamu senyum teruss yaa
+          setiap waktuu dan jangan pernah punya alasan untuk
+          ga mau senyum 
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENDING -->
+<section class="ending" id="ending">
+  <div class="container reveal">
+    <div class="eyebrow">Until the next chapter</div>
+
+    <h2>Once again,<br><span style="color:var(--red-light)">Happy Birthday.</span></h2>
+
+    <p class="ending-text">
+      Welcome to chapter baru kamu, Angels.
+      Semoga di usia yang baru ini makin banyak
+      hal seru, kesempatan baik, dan cerita
+      menyenangkan yang dateng ke hidup kamu.
+    </p>
+
+    <div class="final-line">
+      "Semoga di antara banyak hal baik yang
+      dateng ke hidup kamu, selalu ada alasan
+      buat kamu tersenyum setiap harinya."
+    </div>
+
+    <div class="signature">
+      With sincere wishes,
+      <strong>
+        Raffasya <span class="zaidan">Zaidan</span> Al-Farizqi.
+      </strong>
+    </div>
+  </div>
+</section>
+
+<!-- THE QUESTION -->
+<section class="answer-section" id="answer">
+  <div class="container reveal">
+    <div class="eyebrow">One last question</div>
+
+    <h2>So, Angel...</h2>
+
+    <p>
+      I just want to know your answer.
+      Take your time, there's no need to rush.
+    </p>
+
+    <div class="answer-question">
+      So... what's your answer?
+    </div>
+
+    <div class="answer-date">
+      30 · 12 · 2026
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MADE ESPECIALLY FOR MY BEAUTIFUL GIRLFRIEND · 30 DECEMBER 2026
+</footer>
+
+<script>
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const screen = document.getElementById("envelopeScreen");
+  const hint = document.getElementById("envelopeHint");
+  const photos = document.getElementById("envelopePhotos");
+
+  if (envelope.classList.contains("open")) return;
+
+  envelope.classList.add("open");
+  photos.classList.add("disappear");
+  hint.textContent = "OPENING YOUR LETTER...";
+
+  setTimeout(() => {
+    screen.classList.add("hide");
+    document.body.style.overflowY = "auto";
+  }, 1800);
+}
+
+function revealSecret() {
+  const message = document.getElementById("secretMessage");
+  const button = document.getElementById("secretButton");
+
+  message.classList.toggle("show");
+
+  button.textContent = message.classList.contains("show")
+    ? "CLOSE MESSAGE"
+    : "OPEN THE MESSAGE";
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
